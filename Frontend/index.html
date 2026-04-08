@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberDefence Analyst Platform v3.0</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CyberDefence Analyst</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#" data-page="dashboard" class="nav-link active">Dashboard</a></li>
+                    <li><a href="#" data-page="scan" class="nav-link">New Scan</a></li>
+                    <li><a href="#" data-page="results" class="nav-link">Results</a></li>
+                    <li><a href="#" data-page="reports" class="nav-link">Reports</a></li>
+                    <li><a href="#" data-page="settings" class="nav-link">Settings</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <div class="page-header">
+                    <h1>Security Overview Dashboard</h1>
+                    <p>Real-time security posture analysis and threat detection</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Stat Cards -->
+                    <div class="stats-container">
+                        <div class="stat-card critical">
+                            <div class="stat-icon"><i class="fas fa-exclamation-circle"></i></div>
+                            <div class="stat-content">
+                                <h3 id="critical-count">0</h3>
+                                <p>Critical Vulnerabilities</p>
+                            </div>
+                        </div>
+                        <div class="stat-card high">
+                            <div class="stat-icon"><i class="fas fa-alert"></i></div>
+                            <div class="stat-content">
+                                <h3 id="high-count">0</h3>
+                                <p>High Severity Issues</p>
+                            </div>
+                        </div>
+                        <div class="stat-card medium">
+                            <div class="stat-icon"><i class="fas fa-info-circle"></i></div>
+                            <div class="stat-content">
+                                <h3 id="medium-count">0</h3>
+                                <p>Medium Issues</p>
+                            </div>
+                        </div>
+                        <div class="stat-card score">
+                            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="stat-content">
+                                <h3 id="security-score">75</h3>
+                                <p>Security Score</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <h2>Vulnerability Distribution</h2>
+                            <canvas id="vulnChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h2>Scan History (Last 7 Days)</h2>
+                            <canvas id="historyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recent Scans -->
+                    <div class="recent-scans">
+                        <h2>Recent Scans</h2>
+                        <table class="scans-table">
+                            <thead>
+                                <tr>
+                                    <th>Target</th>
+                                    <th>Module</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Findings</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scans-tbody">
+                                <tr>
+                                    <td colspan="5" class="text-center">No scans yet. Start a new scan to see results.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Top Threats -->
+                    <div class="threats-card">
+                        <h2>Top Threats Detected</h2>
+                        <ul class="threats-list" id="threats-list">
+                            <li class="threat-item critical">
+                                <span class="threat-name">SQL Injection Attempts</span>
+                                <span class="threat-count">23 events</span>
+                            </li>
+                            <li class="threat-item high">
+                                <span class="threat-name">Brute Force Attacks</span>
+                                <span class="threat-count">15 events</span>
+                            </li>
+                            <li class="threat-item medium">
+                                <span class="threat-name">Malware Upload Attempts</span>
+                                <span class="threat-count">8 events</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Scan Page -->
+            <div id="scan-page" class="page">
+                <div class="page-header">
+                    <h1>New Security Scan</h1>
+                    <p>Select your scanning options</p>
+                </div>
+
+                <div class="scan-container">
+                    <div class="scan-form-card">
+                        <form id="scan-form">
+                            <div class="form-group">
+                                <label for="target-url">Target URL</label>
+                                <input type="url" id="target-url" name="target" placeholder="https://example.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Select Modules</label>
+                                <div class="modules-grid">
+                                    <label class="module-checkbox">
+                                        <input type="checkbox" name="modules" value="recon" checked>
+                                        <span class="module-label">
+                                            <i class="fas fa-search"></i>
+                                            Reconnaissance
+                                        </span>
+                                    </label>
+                                    <label class="module-checkbox">
+                                        <input type="checkbox" name="modules" value="vuln" checked>
+                                        <span class="module-label">
+                                            <i class="fas fa-bug"></i>
+                                            Vulnerability Assessment
+                                        </span>
+                                    </label>
+                                    <label class="module-checkbox">
+                                        <input type="checkbox" name="modules" value="defence" checked>
+                                        <span class="module-label">
+                                            <i class="fas fa-shield-alt"></i>
+                                            Defence Check
+                                        </span>
+                                    </label>
+                                    <label class="module-checkbox">
+                                        <input type="checkbox" name="modules" value="siem">
+                                        <span class="module-label">
+                                            <i class="fas fa-chart-bar"></i>
+                                            SIEM Analysis
+                                        </span>
+                                    </label>
+                                    <label class="module-checkbox">
+                                        <input type="checkbox" name="modules" value="policy">
+                                        <span class="module-label">
+                                            <i class="fas fa-file-contract"></i>
+                                            Policy Generator
+                                        </span>
+                                    </label>
+                                    <label class="module-checkbox">
+                                        <input type="checkbox" name="modules" value="auto">
+                                        <span class="module-label">
+                                            <i class="fas fa-magic"></i>
+                                            Auto Scan (All)
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Scan Speed</label>
+                                <div class="radio-group">
+                                    <label>
+                                        <input type="radio" name="speed" value="fast" checked>
+                                        <span>Fast (Quick scan)</span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="speed" value="normal">
+                                        <span>Normal (Balanced)</span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="speed" value="thorough">
+                                        <span>Thorough (Complete)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-play-circle"></i>
+                                Start Scan
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Scan Info -->
+                    <div class="scan-info">
+                        <h3>Available Modules</h3>
+                        <div class="module-info">
+                            <div class="info-item">
+                                <h4><i class="fas fa-search"></i> Reconnaissance</h4>
+                                <p>Port scanning, fingerprinting, tech stack detection</p>
+                            </div>
+                            <div class="info-item">
+                                <h4><i class="fas fa-bug"></i> Vulnerability Assessment</h4>
+                                <p>CVSS scoring, VirusTotal, Nuclei templates, WPScan</p>
+                            </div>
+                            <div class="info-item">
+                                <h4><i class="fas fa-shield-alt"></i> Defence Configuration</h4>
+                                <p>Security headers grading, WAF detection, SSL analysis</p>
+                            </div>
+                            <div class="info-item">
+                                <h4><i class="fas fa-chart-bar"></i> SIEM Analysis</h4>
+                                <p>Log analysis, threat detection, attack pattern recognition</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Page -->
+            <div id="results-page" class="page">
+                <div class="page-header">
+                    <h1>Scan Results</h1>
+                    <p>Detailed findings from your scans</p>
+                </div>
+
+                <div class="results-container" id="results-container">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h2>No results yet</h2>
+                        <p>Run a scan to see detailed findings</p>
+                        <a href="#" class="btn btn-primary">Start Scan</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reports-page" class="page">
+                <div class="page-header">
+                    <h1>Security Reports</h1>
+                    <p>Download and view generated reports</p>
+                </div>
+
+                <div class="reports-container">
+                    <button class="btn btn-primary" id="generate-report-btn">
+                        <i class="fas fa-file-pdf"></i>
+                        Generate PDF Report
+                    </button>
+
+                    <div class="reports-list" id="reports-list">
+                        <div class="empty-state">
+                            <i class="fas fa-file"></i>
+                            <h2>No reports generated</h2>
+                            <p>Generate a report after running a scan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="settings-page" class="page">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <p>Configure API keys and preferences</p>
+                </div>
+
+                <div class="settings-container">
+                    <form id="settings-form" class="settings-form">
+                        <div class="settings-section">
+                            <h2>API Keys</h2>
+                            <div class="form-group">
+                                <label for="wpscan-key">WPScan API Key</label>
+                                <input type="password" id="wpscan-key" placeholder="Enter WPScan API key">
+                            </div>
+                            <div class="form-group">
+                                <label for="nvd-key">NVD API Key</label>
+                                <input type="password" id="nvd-key" placeholder="Enter NVD API key">
+                            </div>
+                            <div class="form-group">
+                                <label for="vt-key">VirusTotal API Key</label>
+                                <input type="password" id="vt-key" placeholder="Enter VirusTotal API key">
+                            </div>
+                            <div class="form-group">
+                                <label for="sh-key">SecurityHeaders API Key</label>
+                                <input type="password" id="sh-key" placeholder="Enter SecurityHeaders API key">
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2>Preferences</h2>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="nuclei-enabled" checked>
+                                    Enable Nuclei Template Scanning
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="rate-limit">Rate Limit Delay (seconds)</label>
+                                <input type="number" id="rate-limit" value="1.5" min="0.5" step="0.1">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal for Scan Progress -->
+        <div id="scan-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Scan in Progress</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="progress-container">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                    <p id="progress-text">Starting scan...</p>
+                    <div id="scan-steps" class="scan-steps">
+                        <div class="step pending" data-step="reconnaissance">
+                            <i class="fas fa-circle"></i>
+                            <span>Reconnaissance</span>
+                        </div>
+                        <div class="step pending" data-step="vulnerability">
+                            <i class="fas fa-circle"></i>
+                            <span>Vulnerability Assessment</span>
+                        </div>
+                        <div class="step pending" data-step="defence">
+                            <i class="fas fa-circle"></i>
+                            <span>Defence Check</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/scan.js"></script>
+</body>
+</html>

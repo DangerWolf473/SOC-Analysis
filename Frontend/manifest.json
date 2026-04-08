@@ -1,0 +1,25 @@
+{
+  "name": "CyberDefence Analyst Platform",
+  "short_name": "CyberDefence",
+  "description": "Professional security assessment platform for SOC analysts",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1419",
+  "theme_color": "#00d4ff",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2300d4ff' width='192' height='192'/><path fill='%230f1419' d='M96 24c39.8 0 72 32.2 72 72s-32.2 72-72 72-72-32.2-72-72 32.2-72 72-72m0-8C53.6 16 24 45.6 24 96s29.6 80 72 80 80-29.6 80-80-29.6-80-72-80z'/><path fill='%230f1419' d='M96 64c17.6 0 32 14.4 32 32s-14.4 32-32 32-32-14.4-32-32 14.4-32 32-32m0-8c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40z'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["productivity", "security"],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%231a2332' width='540' height='720'/><text x='50' y='100' fill='%2300d4ff' font-size='32' font-weight='bold'>Dashboard</text></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml"
+    }
+  ]
+}

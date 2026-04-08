@@ -1,0 +1,3 @@
+Following Errors:
+1. The Vulnerability Assessment (CVSS) is not working properly the result in null for any website
+2. Generating the Full Security PDF is not working and showing errors  

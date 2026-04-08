@@ -1,0 +1,4 @@
+requests
+rich
+fpdf2
+python-nmap
